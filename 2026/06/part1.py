@@ -2,8 +2,6 @@
 
 import fileinput
 import math
-import pprint
-from itertools import cycle
 
 
 class Light(object):
@@ -116,7 +114,9 @@ if __name__ == "__main__":
             # if we're on row 0, we'll have another unplaced, which goes in 0,+1
             else:
                 lower_left = grid[x + 1][y - 1]
-                shared_link = [l for l in unplaced_links if l.id in lower_left.links][0]
+                shared_link = [
+                    li for li in unplaced_links if li.id in lower_left.links
+                ][0]
 
                 grid[x + 1][y] = shared_link
                 placed_lights.add(shared_link.id)
